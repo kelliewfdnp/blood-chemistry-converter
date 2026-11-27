@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('rw-theme')||'light')}catch(e){}</script>
+<title>Blood Chemistry Converter · 血液生化单位换算</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F3;--card:#FFFFFF;--ink:#16293A;--mute:#64727E;--line:#E4DFD2;--accent:#1F6F80;--gold:#A98532;--ok:#2E7D52;--bad:#B5443A;--warn:#B07A1F;--chip:#F1ECDF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1A24;--card:#12263A;--ink:#EAE5D8;--mute:#93A3AF;--line:#24405A;--accent:#5CB8C9;--gold:#D4B062;--ok:#5FC08A;--bad:#E27A6F;--warn:#E0AE55;--chip:#173249;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1A24;--card:#12263A;--ink:#EAE5D8;--mute:#93A3AF;--line:#24405A;--accent:#5CB8C9;--gold:#D4B062;--ok:#5FC08A;--bad:#E27A6F;--warn:#E0AE55;--chip:#173249;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--gold);padding-bottom:14px}
+h1{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0;letter-spacing:.2px}
+.sub{color:var(--mute);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;margin-top:6px}
+.tab,.btn{font:500 13px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.ctl{display:flex;gap:8px;align-items:center}
+.cap{display:flex;align-items:center;border:1px solid var(--gold);border-radius:999px;padding:3px;background:var(--card)}
+.cap button{border:0;background:transparent;color:var(--mute);font:600 12px Inter,sans-serif;letter-spacing:.8px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.cap button.on{background:var(--gold);color:#fff}
+.cap .sep{width:1px;height:14px;background:var(--line)}
+.rw-theme-btn{width:36px;height:36px;border-radius:50%;border:1px solid #e7e5e4;background:#fff;color:#44403c;display:flex;align-items:center;justify-content:center;padding:0;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:background .2s,border-color .2s,color .2s;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+:root[data-theme="dark"] .rw-theme-btn{background:#292524;border-color:rgba(176,139,72,.7);color:#F0DDB0}
+@media (hover:hover) and (pointer:fine){.rw-theme-btn:hover{background:#fafaf9}:root[data-theme="dark"] .rw-theme-btn:hover{background:#44403c}}
+.rw-theme-btn svg{width:18px;height:18px}
+@media(max-width:480px){.rw-theme-btn{width:31px;height:31px}.rw-theme-btn svg{width:16px;height:16px}.ctl{gap:5px}}
+.tabs{display:flex;gap:8px;margin:18px 0 14px}
+.tab{padding:9px 18px}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+label{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+select,input{width:100%;font:500 16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.full{grid-column:1/-1}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.res{text-align:center;padding:22px 10px}
+.big{font:600 44px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--accent)}
+.unit{font-size:16px;color:var(--mute)}
+.badge{display:inline-block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;background:var(--gold);color:#fff;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.note{color:var(--mute);font-size:13px;margin-top:6px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row:last-child{border:0}
+.btn{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12px}
+.chip.ok{color:var(--ok);font-weight:600}.chip.bad{color:var(--bad)}.chip.na{color:var(--mute)}
+.chip b{cursor:pointer;margin-left:4px}
+.pat{border-left:3px solid var(--line)}
+.pat.Full,.pat.Strong{border-left-color:var(--ok)}.pat.Partial{border-left-color:var(--warn)}
+.pat h3{margin:0;font:600 20px "Cormorant Garamond",Georgia,serif;display:flex;justify-content:space-between;gap:8px}
+.tag{font:600 11px Inter;letter-spacing:1px;text-transform:uppercase}
+.tag.Full,.tag.Strong{color:var(--ok)}.tag.Partial{color:var(--warn)}.tag.Weak,.tag.NoData{color:var(--mute)}
+.tabs{flex-wrap:wrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font:600 11px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.scroll{overflow-x:auto}.st{font-weight:600}.st.LOW,.st.HIGH{color:var(--bad)}.st.EDGE{color:var(--warn)}.st.OK{color:var(--ok)}
+.xc h3{margin:0 0 6px;font:600 18px "Cormorant Garamond",Georgia,serif}.xc ul{margin:0;padding-left:18px;font-size:13px}
+.hide{display:none}
+footer{color:var(--mute);font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1 id="h1"></h1><div class="sub" id="sub"></div></div>
+ <div class="ctl"><div class="cap" role="group" aria-label="Language"><button id="bl">EN</button><span class="sep"></span><button id="bz">中文</button></div>
+  <button type="button" class="rw-theme-btn" id="rw-theme-btn" aria-label="Theme"></button></div>
+</header>
+<div class="tabs"><button class="tab on" data-t="1" id="t1"></button><button class="tab" data-t="2" id="t2"></button><button class="tab" data-t="3" id="t3"></button><button class="tab" data-t="4" id="t4"></button></div>
+
+<section id="p1">
+ <div class="card"><div class="grid">
+  <div class="full"><label id="lm"></label><select id="mk"></select></div>
+  <div><label id="lf"></label><select id="fu"></select></div>
+  <div><label id="lt"></label><select id="tu"></select></div>
+  <div class="full"><label id="lv"></label><input id="vl" type="number" inputmode="decimal" step="any" placeholder="0.00"></div>
+ </div></div>
+ <div class="card res"><div><span class="big" id="out">—</span> <span class="unit" id="ou"></span><span class="badge hide" id="us">US</span></div>
+  <div class="note" id="fx"></div><div class="note" id="rg"></div>
+  <div style="margin-top:14px"><button class="btn" id="add"></button> <button class="btn ghost" id="sw">⇄</button></div><div class="note" id="msg"></div></div>
+ <div class="card"><label id="la"></label><div id="all"></div></div>
+</section>
+
+<section id="p2" class="hide">
+ <div class="card"><div class="grid"><div><label id="lx"></label><select id="sx"><option value="f"></option><option value="m"></option></select></div>
+ <div><label id="lo"></label><select id="so"><option value="0"></option><option value="1"></option></select></div></div>
+ <div class="chips" id="vals"></div><div class="note" id="h2"></div></div>
+ <div id="pats"></div>
+</section>
+<section id="p3" class="hide">
+ <div class="card"><div class="grid">
+  <div><label id="l3x"></label><select id="sx3"><option value="f"></option><option value="m"></option></select></div>
+  <div><label id="l3m"></label><select id="qm"></select></div>
+  <div><label id="l3v"></label><input id="qv" type="number" inputmode="decimal" step="any" placeholder="0.00"></div>
+  <div style="align-self:end"><button class="btn" id="qa"></button></div></div></div>
+ <div class="card"><div class="scroll" id="flags"></div><div style="margin-top:12px"><button class="btn ghost" id="cp"></button> <span class="note" id="cpm"></span></div></div>
+ <div class="card"><label id="l3c"></label><div class="scroll" id="calcs"></div><div class="note" id="dh"></div></div>
+</section>
+<section id="p4" class="hide">
+ <div class="card"><div class="grid"><div><label id="l4x"></label><select id="sx4"><option value="f"></option><option value="m"></option></select></div>
+  <div><label id="l4s"></label><input id="qs" type="search"></div></div>
+  <div style="margin-top:12px"><button class="btn" id="r1"></button> <button class="btn ghost" id="r2"></button></div></div>
+ <div class="card scroll" id="refR"></div><div id="refX" class="hide"></div>
+</section>
+<footer id="ft"></footer>
+</div>
+<script>
+const G=[
+["CMP","综合代谢",[
+["GLU","Glucose (fasted)","葡萄糖","mg/dL","75–86",[["mmol/L",18.016]]],
+["UA","Uric acid","尿酸","mg/dL","M 3.5–5.9 · F 3.0–5.5",[["µmol/L",.01681],["mmol/L",16.81]]],
+["BUN","BUN / Urea","血尿素氮","mg/dL","12–17",[["Urea mmol/L",2.801],["Urea mg/dL",.4667]]],
+["CREA","Creatinine","肌酐","mg/dL","0.8–1.1",[["µmol/L",.01131],["mmol/L",11.31]]],
+["NA","Sodium","钠","mEq/L","135–142",[["mmol/L",1]]],
+["K","Potassium","钾","mEq/L","4.0–4.5",[["mmol/L",1]]],
+["CL","Chloride","氯化物","mEq/L","100–106",[["mmol/L",1]]],
+["CO2","CO₂ (bicarbonate)","碳酸氢盐","mEq/L","25–28",[["mmol/L",1]]],
+["CA","Calcium","钙","mg/dL","9.5–10.0",[["mmol/L",4.008],["mEq/L",2.004]]],
+["PHOS","Phosphorus","磷","mg/dL","3.0–4.0",[["mmol/L",3.097]]],
+["TP","Total protein","总蛋白","g/dL","6.9–7.4",[["g/L",.1]]],
+["ALB","Albumin","白蛋白","g/dL","4.0–5.0",[["g/L",.1]]],
+["GLOB","Globulin","球蛋白","g/dL","2.4–2.8",[["g/L",.1]]],
+["BILI","Bilirubin (total)","总胆红素","mg/dL","0.2–1.0",[["µmol/L",.05848]]],
+["ALP","Alk phosphatase","碱性磷酸酶","IU/L","70–100",[["µkat/L",60]]],
+["LDH","LDH","乳酸脱氢酶","IU/L","140–200",[["µkat/L",60]]],
+["AST","AST (SGOT)","天冬氨酸氨基转移酶","IU/L","M 12–25 · F 10–20",[["µkat/L",60]]],
+["ALT","ALT (SGPT)","丙氨酸氨基转移酶","IU/L","M 12–28 · F 10–25",[["µkat/L",60]]],
+["GGT","GGT","γ-谷氨酰转移酶","IU/L","18–28",[["µkat/L",60]]],
+["AG","Anion gap","阴离子间隙","mEq/L","7–12",[["mmol/L",1]]]]],
+["Lipid","血脂",[
+["CHOL","Cholesterol (total)","总胆固醇","mg/dL","170–200",[["mmol/L",38.67]]],
+["TG","Triglycerides","甘油三酯","mg/dL","70–80",[["mmol/L",88.57]]],
+["HDL","HDL cholesterol","高密度脂蛋白","mg/dL","55–85",[["mmol/L",38.67]]],
+["LDL","LDL cholesterol","低密度脂蛋白","mg/dL","80–100",[["mmol/L",38.67]]]]],
+["CBC","全血细胞计数",[
+["WBC","WBC","白细胞","×10³/µL","5.0–7.5",[["×10⁹/L",1]]],
+["RBC","RBC","红细胞","×10⁶/µL","M 4.2–4.9 · F 3.9–4.5",[["×10¹²/L",1]]],
+["HGB","Hemoglobin","血红蛋白","g/dL","M 14.0–15.0 · F 13.5–14.5",[["g/L",.1],["mmol/L",1.611]]],
+["HCT","Hematocrit","血细胞比容","%","M 40–48 · F 37–44",[["L/L (fraction)",100]]],
+["MCV","MCV","平均细胞体积","fL","82.0–89.9",[]],
+["MCH","MCH","平均红细胞血红蛋白","pg","28.0–31.9",[]],
+["MCHC","MCHC","平均红细胞血红蛋白浓度","g/dL","32–35",[["g/L",.1]]],
+["RDW","RDW","红细胞分布宽度","%","11–13",[]],
+["PLT","Platelets","血小板","×10³/µL","150–385",[["×10⁹/L",1]]],
+["NEUT","Neutrophils","中性粒细胞","%","40–60",[["fraction",100]]],
+["LYMPH","Lymphocytes","淋巴细胞","%","24–44",[["fraction",100]]],
+["MONO","Monocytes","单核细胞","%","0–7",[["fraction",100]]],
+["EOS","Eosinophils","嗜酸性粒细胞","%","0–3",[["fraction",100]]],
+["BASO","Basophils","嗜碱性粒细胞","%","0–1",[["fraction",100]]]]],
+["Iron","铁血指标",[
+["FE","Iron (serum)","血清铁","µg/dL","85–130",[["µmol/L",5.587]]],
+["TIBC","TIBC","总铁结合能力","µg/dL","250–350",[["µmol/L",5.587]]],
+["SAT","Transferrin saturation","铁饱和度","%","25–30",[["fraction",100]]],
+["FERR","Ferritin","铁蛋白","ng/mL","50–100",[["µg/L",1],["pmol/L",.445]]]]],
+["Thyroid","甲状腺",[
+["TSH","TSH","促甲状腺激素","µIU/mL","0.5–2.0",[["mIU/L",1]]],
+["TT4","Total T4","总T4","µg/dL","6.0–11.9",[["nmol/L",.0777],["ng/mL",.1]]],
+["FT4","Free T4","游离T4","ng/dL","1.4–1.8",[["pmol/L",.0777]]],
+["TT3","Total T3","总T3","ng/dL","120–180",[["nmol/L",65.1],["ng/mL",100]]],
+["FT3","Free T3","游离T3","pg/mL","3.4–4.4",[["pmol/L",.651]]],
+["RT3","Reverse T3","反T3","ng/dL","&lt;15",[["pmol/L",.0651],["ng/L",.1]]]]],
+["Additional","附加标记",[
+["VITD","Vitamin D (25-OH)","维生素D","ng/mL","60–80",[["nmol/L",.4006]]],
+["INS","Insulin (fasting)","胰岛素","µIU/mL","1–5",[["pmol/L",.144],["mIU/L",1]]],
+["A1C","HbA1c","糖化血红蛋白","%","4.5–5.2",[["mmol/mol",.09148,2.152]]],
+["HCY","Homocysteine","同型半胱氨酸","µmol/L","6.0–7.2",[]],
+["CRP","hs-CRP","超敏C反应蛋白","mg/L","M &lt;0.55 · F &lt;1.5",[["mg/dL",10],["nmol/L",.105]]],
+["B12","Vitamin B12","维生素B12","pg/mL","800–900",[["pmol/L",1.355],["ng/L",1]]],
+["FOL","Folate","叶酸","ng/mL","—",[["nmol/L",.4413]]],
+["MG","Magnesium (RBC)","红细胞镁","mg/dL","6.0–6.5",[["mmol/L",2.431]]],
+["PSA","PSA","前列腺特异性抗原","ng/mL","0–2.6",[["µg/L",1]]],
+["FIB","Fibrinogen","纤维蛋白原","mg/dL","200–300",[["g/L",100]]]]]];
+const M={};G.forEach(g=>g[2].forEach(r=>M[r[0]]=r));
+// patterns: [en, zh, [[key, dir, cutoff or [male,female]]]]  dir: u=high d=low n=not high
+const P=[
+["Iron-deficiency anemia","缺铁性贫血",[["RBC","d",[4.2,3.9]],["HCT","d",[40,37]],["HGB","d",[14,13.5]],["MCV","d",82],["FERR","d",50],["SAT","d",25],["RDW","u",13]]],
+["Hemochromatosis / iron overload","血色素沉着症 / 铁过载",[["FE","u",220],["TIBC","d",250],["SAT","u",60],["FERR","u",1000],["AST","u",[25,20]]]],
+["Primary hypothyroidism","原发性甲状腺功能减退",[["TSH","u",2],["TT4","d",6],["TT3","d",120],["FT4","d",1.4],["FT3","d",3.4]]],
+["Adrenal hypofunction","肾上腺功能减退",[["NA","d",135],["K","u",4.5],["CL","d",100],["TG","u",80],["CHOL","u",200]]],
+["Adrenal hyperfunction","肾上腺功能亢进",[["NA","u",142],["K","d",4],["CL","u",106],["TG","d",70],["CHOL","d",170]]],
+["Metabolic syndrome / insulin resistance","代谢综合征 / 胰岛素抵抗",[["CHOL","u",200],["TG","u",80],["HDL","d",46],["INS","u",5],["GLU","u",86],["A1C","u",5.2]]],
+["Hypochlorhydria (low stomach acid)","低胃酸",[["CL","d",100],["CO2","u",28],["BUN","u",17],["GLOB","u",2.8],["TP","n",7.4],["ALB","n",5],["PHOS","d",3],["CA","d",9.5],["FE","d",85],["ALP","d",70]]],
+["Hypochlorhydria + H. pylori","低胃酸 + 幽门螺杆菌",[["CL","d",100],["CO2","u",28],["BUN","u",17],["GLOB","u",2.8],["TP","n",7.4],["ALB","n",5],["PHOS","d",3],["CA","d",9.5],["FE","d",85],["ALP","d",70],["WBC","u",7.5],["MONO","u",7]]],
+["Liver dysfunction","肝功能失调",[["ALT","u",[28,25]],["AST","u",[25,20]],["ALB","d",4],["BILI","u",1],["BUN","d",12],["CHOL","d",170],["TG","d",70],["FERR","u",100],["FE","u",130],["LDH","u",200],["ALP","u",100],["UA","d",[3.5,3]],["TP","d",6.9]]],
+["Biliary stasis / insufficiency","胆汁淤积 / 不足",[["GGT","u",28],["ALP","u",100],["CHOL","u",200],["BILI","u",1]]],
+["Extrahepatic biliary obstruction","肝外胆道梗阻",[["GGT","u",85],["ALP","u",140],["AST","u",55],["ALT","u",55]]],
+["B12 / folate deficiency anemia","B12 / 叶酸缺乏性贫血",[["MCV","u",89.9],["MCH","u",31.9],["RDW","u",13],["MCHC","u",35],["LDH","u",200],["UA","d",[3.5,3]]]],
+["Oxidative stress","氧化应激",[["ALB","d",4],["PLT","d",150],["LYMPH","d",24],["GLOB","u",2.8],["UA","u",[5.9,5.5]],["FERR","u",100],["BILI","u",1],["LDL","u",100]]],
+["Metabolic acidosis","代谢性酸中毒",[["CO2","d",25],["CL","u",106],["AG","u",12],["K","u",4.5]]],
+["Metabolic alkalosis","代谢性碱中毒",[["CO2","u",28],["CL","d",100],["K","d",4]]],
+["Pancreatic insufficiency","胰腺功能不足",[["BUN","d",12],["GGT","u",28]]],
+["Hyperparathyroidism","甲状旁腺功能亢进",[["CA","u",10],["PHOS","d",3]]],
+["Hypoparathyroidism","甲状旁腺功能减退",[["CA","d",9.5],["PHOS","u",4]]],
+["Oxalate excess","草酸盐过量",[["LDH","d",140]]],
+["Vitamin B6 deficiency","维生素B6缺乏",[["AST","d",[12,10]],["ALT","d",[12,10]],["GGT","d",18],["MCV","d",82],["MCH","d",28],["MCHC","d",32],["HCY","u",7.2]]],
+["Reactive hypoglycemia","反应性低血糖",[["GLU","d",75],["A1C","d",3],["LDH","d",140]]]];
+const T={en:{h:"Blood Chemistry Converter",sub:"Functional lab units · US standard",t1:"Unit converter",t2:"Pattern check",m:"Marker",f:"From unit",t:"Convert to",v:"Value",a:"All units",add:"Use in pattern check →",added:"Added to pattern check",rg:"Functional range",us:"US",sx:"Sex",so:"Show",F:"Female",Mm:"Male",all:"All patterns",hit:"Matches only (≥ 50%)",h2:"Add results from the converter. Cut-offs come from the patterns guide.",none:"No values yet. Convert a result and tap “Use in pattern check”.",Full:"Full",Strong:"Strong",Partial:"Partial",Weak:"Weak",NoData:"No data",fx:"Factor",ft:"Informational support for practitioner review, not a diagnosis. Check factors against your lab’s units.",same:"Same unit"},
+zh:{h:"血液生化单位换算",sub:"功能医学检验单位 · 美制标准",t1:"单位换算",t2:"模式核对",m:"指标",f:"原单位",t:"换算为",v:"数值",a:"全部单位",add:"加入模式核对 →",added:"已加入模式核对",rg:"功能范围",us:"美制",sx:"性别",so:"显示",F:"女",Mm:"男",all:"全部模式",hit:"仅显示匹配（≥ 50%）",h2:"从换算器添加结果，临界值来自模式指南。",none:"暂无数值。请先换算，再点击“加入模式核对”。",Full:"完全匹配",Strong:"高度匹配",Partial:"部分匹配",Weak:"弱",NoData:"无数据",fx:"换算系数",ft:"仅供执业者参考，不作诊断。请核对实验室所用单位。",same:"单位相同"}};
+Object.assign(T.en,{t3:"Flag checker",t4:"Quick reference",l3m:"Add a result (US units)",qa:"Add",cp:"Copy table",cpm:"Copied",c3:"Ratios & calculators",cM:"Marker",cV:"Value",cR:"Range",cS:"Status",ok:"In range",lo:"LOW ↓",hi:"HIGH ↑",el:"🔍 Borderline (trending low)",eh:"🔍 Upper limit (trending high)",r1:"Ranges & edges",r2:"Cross-marker",srch:"Search",edL:"Trending low ≤",edH:"Trending high ≥",cU:"Unit",dh:"Dehydration check: high markers",dh3:"Consider hydration status before reading these as pathology.",need:"needs more values",none3:"No values yet. Add a result above, or use the converter."});
+Object.assign(T.zh,{t3:"标记检查",t4:"速查",l3m:"添加结果（美制单位）",qa:"添加",cp:"复制表格",cpm:"已复制",c3:"比值与计算",cM:"指标",cV:"数值",cR:"范围",cS:"状态",ok:"正常",lo:"偏低 ↓",hi:"偏高 ↑",el:"🔍 临界（偏低趋势）",eh:"🔍 上限（偏高趋势）",r1:"范围与临界",r2:"交叉关系",srch:"搜索",edL:"偏低趋势 ≤",edH:"偏高趋势 ≥",cU:"单位",dh:"脱水检查：偏高指标",dh3:"解读为病理前，请先考虑水合状态。",need:"需要更多数值",none3:"暂无数值。请在上方添加结果，或使用换算器。"});
+let L="en",vals={},tab=1;
+const $=i=>document.getElementById(i),t=k=>T[L][k];
+const fmt=x=>{if(!isFinite(x))return"—";const a=Math.abs(x);return +(a>=100?x.toFixed(1):a>=1?x.toPrecision(4):x.toPrecision(3))+""};
+const units=r=>[[r[3],1,0,1]].concat(r[5].map(u=>[u[0],u[1],u[2]||0,0]));
+function lang(){document.documentElement.lang=L==="zh"?"zh":"en";$("bl").classList.toggle("on",L==="en");$("bz").classList.toggle("on",L==="zh");
+ $("h1").textContent=t("h");$("sub").textContent=t("sub");$("t1").textContent=t("t1");$("t2").textContent=t("t2");
+ $("lm").textContent=t("m");$("lf").textContent=t("f");$("lt").textContent=t("t");$("lv").textContent=t("v");$("la").textContent=t("a");$("add").textContent=t("add");$("us").textContent=t("us");
+ $("lx").textContent=t("sx");$("lo").textContent=t("so");$("h2").textContent=t("h2");$("ft").textContent=t("ft");
+ $("sx").options[0].text=t("F");$("sx").options[1].text=t("Mm");$("so").options[0].text=t("all");$("so").options[1].text=t("hit");
+ const cur=$("mk").value;$("mk").innerHTML=G.map(g=>`<optgroup label="${g[0]} · ${g[1]}">`+g[2].map(r=>`<option value="${r[0]}">${L==="zh"?r[2]+" · "+r[1]:r[1]+" · "+r[2]}</option>`).join("")+"</optgroup>").join("");
+ if(cur)$("mk").value=cur;fillUnits(true);pats();vchips();lang2()}
+function fillUnits(keep){const r=M[$("mk").value],u=units(r),f=$("fu").value,o=$("tu").value;
+ const opt=(x,i)=>`<option value="${i}">${x[0]}${x[3]?" ("+t("us")+")":""}</option>`;
+ $("fu").innerHTML=u.map(opt).join("");$("tu").innerHTML=u.map(opt).join("");
+ if(!keep||!f||+f>=u.length){$("fu").value=u.length>1?1:0;$("tu").value=0}else{$("fu").value=f;$("tu").value=o}calc()}
+function conv(){const r=M[$("mk").value],u=units(r),a=u[$("fu").value],b=u[$("tu").value],x=parseFloat($("vl").value);
+ return{r,a,b,x,us:isNaN(x)?NaN:a[1]*x+a[2],out:isNaN(x)?NaN:(a[1]*x+a[2]-b[2])/b[1]}}
+function calc(){const c=conv();$("out").textContent=isNaN(c.out)?"—":fmt(c.out);$("ou").textContent=c.b[0];$("us").classList.toggle("hide",!c.b[3]);
+ $("rg").textContent=t("rg")+": "+c.r[4].replace(/&lt;/g,"<")+" "+c.r[3];
+ $("fx").textContent=(c.a===c.b)?t("same"):(c.a[2]||c.b[2])?`${c.b[0]} = ${c.a[1]} × ${c.a[0]} + ${c.a[2]}`:t("fx")+": × "+fmt(c.a[1]/c.b[1]);
+ $("all").innerHTML=isNaN(c.x)?"":units(c.r).map(u=>`<div class="row"><span>${u[0]}${u[3]?" · "+t("us"):""}</span><b>${fmt((c.us-u[2])/u[1])}</b></div>`).join("")}
+function pats(){const sx=$("sx").value==="m"?0:1,only=$("so").value==="1";let h="";
+ P.forEach(p=>{let ok=0,bad=0;const ch=p[2].map(c=>{const v=vals[c[0]],cut=Array.isArray(c[2])?c[2][sx]:c[2],name=M[c[0]]?M[c[0]][L==="zh"?2:1]:c[0];
+  const sym=c[1]==="u"?"↑ >":c[1]==="d"?"↓ <":"≤ ";let cls="na";
+  if(v!==undefined){const m=c[1]==="u"?v>cut:c[1]==="d"?v<cut:v<=cut;cls=m?"ok":"bad";m?ok++:bad++}
+  return `<span class="chip ${cls}">${cls==="ok"?"✓ ":cls==="bad"?"✗ ":""}${name} ${sym}${cut}${v!==undefined?" · "+fmt(v):""}</span>`}).join("");
+  const n=ok+bad,pc=n?ok/n:0,lab=!n?"NoData":ok===n?"Full":pc>=.75?"Strong":pc>=.5?"Partial":"Weak";
+  if(only&&(lab==="Weak"||lab==="NoData"))return;
+  h+=`<div class="card pat ${lab}"><h3><span>${L==="zh"?p[1]:p[0]}</span><span class="tag ${lab}">${t(lab)}${n?" · "+ok+"/"+n:""}</span></h3><div class="chips">${ch}</div></div>`});
+ $("pats").innerHTML=h}
+function vchips(){const k=Object.keys(vals);$("vals").innerHTML=k.length?k.map(x=>`<span class="chip">${M[x][L==="zh"?2:1]}: ${fmt(vals[x])} ${M[x][3]}<b data-k="${x}">×</b></span>`).join(""):`<span class="note">${t("none")}</span>`}
+function show(n){tab=n;[1,2,3,4].forEach(i=>$("p"+i).classList.toggle("hide",i!==n));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",+b.dataset.t===n))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(+b.dataset.t));
+$("bl").onclick=()=>{L="en";lang()};$("bz").onclick=()=>{L="zh";lang()};
+$("mk").onchange=()=>fillUnits(false);$("fu").onchange=calc;$("tu").onchange=calc;$("vl").oninput=calc;
+$("sw").onclick=()=>{const a=$("fu").value;$("fu").value=$("tu").value;$("tu").value=a;calc()};
+$("add").onclick=()=>{const c=conv();if(isNaN(c.us))return;vals[$("mk").value]=c.us;$("msg").textContent=t("added")+": "+fmt(c.us)+" "+c.r[3];vchips();pats();flags()};
+$("vals").onclick=e=>{const k=e.target.dataset.k;if(k){delete vals[k];vchips();pats();flags()}};
+$("sx").onchange=()=>setSex($("sx").value);$("so").onchange=pats;
+const sexIdx=()=>$("sx").value==="m"?0:1;
+function setSex(v){["sx","sx3","sx4"].forEach(i=>$(i).value=v);pats();flags();ref()}
+["sx3","sx4"].forEach(i=>$(i).onchange=()=>setSex($(i).value));
+function rng(k){let q=M[k][4].replace(/&lt;/g,"<"),p=q.split(" · ");if(/^[MF] /.test(p[0]))q=p[sexIdx()]||p[0];q=q.replace(/^[MF] /,"");
+ let m=q.match(/^([\d.]+)–([\d.]+)$/);if(m)return[+m[1],+m[2]];m=q.match(/^<([\d.]+)$/);return m?[0,+m[1]]:null}
+function marg(k,lo,hi){if(k==="MONO")return[0,hi-6.5];if(k==="EOS")return[0,hi-2.7];if(k==="BASO")return[0,hi-.9];
+ if(["WBC","RBC","PLT"].includes(k))return[.2,.2];if(hi-lo<=1)return[.1,.1];return[.025*lo,.025*hi]}
+function stat(k,v){const r=rng(k);if(!r)return null;const[lo,hi]=r,[a,b]=marg(k,lo,hi);
+ return v<lo?"LOW":v>hi?"HIGH":lo>0&&v<=lo+a?"EDGEL":v>=hi-b?"EDGEH":"OK"}
+const SL={LOW:["lo","LOW"],HIGH:["hi","HIGH"],EDGEL:["el","EDGE"],EDGEH:["eh","EDGE"],OK:["ok","OK"]};
+function flags(){const ks=[].concat(...G.map(g=>g[2].map(r=>r[0]))).filter(k=>vals[k]!==undefined);
+ $("flags").innerHTML=ks.length?`<table class="tbl"><tr><th>${t("cM")}</th><th>${t("cV")}</th><th>${t("cR")}</th><th>${t("cS")}</th></tr>`+ks.map(k=>{const r=M[k],s=stat(k,vals[k]),l=s?SL[s]:null;
+  return `<tr><td>${r[L==="zh"?2:1]}</td><td>${fmt(vals[k])} ${r[3]}</td><td>${r[4].replace(/&lt;/g,"<")}</td><td class="st ${l?l[1]:""}">${l?t(l[0]):"—"}</td></tr>`}).join("")+"</table>":`<div class="note">${t("none3")}</div>`;
+ const C=[["TG / HDL",v=>v.TG/v.HDL,0,.8,"0–0.8"],["A/G",v=>v.ALB/v.GLOB,1.5,2,"1.5–2.0"],["BUN / Creatinine",v=>v.BUN/v.CREA,10,16,"10–16"],["AST / ALT",v=>v.AST/v.ALT,0,2,"&gt; 2 alcohol"],["Glucose : Insulin",v=>v.GLU/v.INS,6,1e9,"&lt; 6 IR"],["HOMA-IR",v=>v.GLU*v.INS/405,0,1e9,"—"],["Anion gap",v=>v.NA+v.K-v.CO2-v.CL,7,12,"7–12"],["TT3 / RT3",v=>v.TT3/v.RT3,10,14,"10–14"],["FT3 / RT3",v=>v.FT3/v.RT3*100,20,30,"20–30"]];
+ $("calcs").innerHTML=`<table class="tbl">`+C.map(c=>{const x=c[1](vals),ok=isFinite(x),s=!ok?"":x<c[2]?"LOW":x>c[3]?"HIGH":"OK";
+  return `<tr><td>${c[0]}</td><td>${ok?fmt(x):"—"}</td><td>${c[4]}</td><td class="st ${s==="OK"?"OK":s?"LOW":""}">${ok?t(s==="OK"?"ok":s==="LOW"?"lo":"hi"):`<span class="note">${t("need")}</span>`}</td></tr>`}).join("")+"</table>";
+ const D=["BUN","CREA","NA","TP","ALB","RBC","HCT","HGB"],n=D.filter(k=>vals[k]!==undefined&&stat(k,vals[k])==="HIGH").length;
+ $("dh").textContent=n?t("dh")+": "+n+"/8"+(n>=3?" · "+t("dh3"):""):""}
+const X=[["Ferritin · TIBC · % sat 铁三项",["Low ferritin + high TIBC + low sat = iron-deficiency anemia","High ferritin + low TIBC + high sat + high iron = iron overload","High ferritin + normal or low iron + normal TIBC = inflammation or infection","Low ferritin + low TIBC = chronic disease or protein malnutrition"]],
+["BUN · Creatinine 尿素氮 / 肌酐",["High + high = renal dysfunction","High BUN + normal creatinine = dehydration, excess protein, hypochlorhydria","Low BUN + high creatinine = over-exercise relative to protein intake"]],
+["AST · ALT · GGT 肝酶",["AST highest = outside the liver (heart, kidney, lung, muscle)","ALT highest = the liver itself","GGT highest = biliary tree or pancreas","AST/ALT > 2 = alcohol pattern"]],
+["TSH · FT4 · FT3 甲状腺",["High TSH + low FT4 + low FT3 = primary hypothyroidism","Low or normal TSH + low FT4 + low FT3 = secondary (pituitary)","Low TSH + low FT4 + low FT3 = tertiary (hypothalamus)","Low TSH + high FT4 + high FT3 = hyperthyroidism"]],
+["Na · K · Cl 电解质",["Low Na + high K + low Cl = adrenal hypofunction","High Na + low K + high Cl = adrenal hyperfunction"]],
+["Ca · Phosphorus 钙磷",["High Ca + low P = hyperparathyroidism","Low Ca + high P = hypoparathyroidism"]],
+["Glucose · Insulin · HbA1c 血糖",["All high = insulin resistance / metabolic syndrome","High HbA1c + normal glucose and insulin = past sugar intake, recently improved","Glucose : insulin < 6 = insulin resistance"]],
+["TG · HDL · Cholesterol 血脂",["High TG + low HDL = insulin-resistance pattern; TG : HDL > 2 = higher CV risk","High chol + TG + LDL + low HDL = metabolic syndrome / atherosclerosis","Low chol + low TG + high HDL = adrenal hyperfunction, hyperthyroidism, or oxidative stress"]],
+["CO₂ · Chloride 酸碱",["Low CO₂ + high Cl = metabolic acidosis","High CO₂ + low Cl = metabolic alkalosis"]],
+["MCV · RDW · MCH · MCHC 红细胞指数",["Low MCV + high RDW = iron-deficiency anemia","High MCV + high RDW = B12 / folate anemia","Normal MCV + high RDW = early iron or B12 / folate deficiency, or mixed","Low MCH + low MCHC = iron deficiency or B6 deficiency","High MCH + high MCHC = B12 / folate anemia or hypochlorhydria"]],
+["Albumin · Globulin · BUN · Protein 蛋白",["Low alb + high glob = hypochlorhydria, oxidative stress, chronic inflammation","Low alb + low glob = malnutrition, liver dysfunction, immune insufficiency","Low BUN + low TP + low alb = poor intake or malabsorption","Low BUN + high globulin = pancreatic insufficiency","High BUN + low TP + low alb = hypochlorhydria"]],
+["WBC · Neutrophils · Lymphocytes 白细胞",["High N + low L + high WBC = acute bacterial","High N + low L + low WBC = chronic bacterial","High L + low N + high WBC = acute viral","High L + low N + low WBC = chronic viral"]],
+["Eos · Baso · Mono · Histamine",["All three high = intestinal parasites or fungal overgrowth","High Eos + high histamine = allergies / food sensitivities"]],
+["Uric acid · Platelets · Bilirubin",["Low uric acid + high MCV + high MCH = B12 / folate anemia","High uric acid + low platelets + high bilirubin = oxidative stress"]]];
+function ref(){const q=$("qs").value.toLowerCase();
+ const rows=G.map(g=>g[2].filter(r=>!q||(r[0]+r[1]+r[2]).toLowerCase().includes(q)).map(r=>{const k=r[0],x=rng(k);let e=["—","—"];if(x){const m=marg(k,x[0],x[1]);e=[x[0]>0?"≤ "+fmt(x[0]+m[0]):"—","≥ "+fmt(x[1]-m[1])]}
+  return `<tr><td>${r[L==="zh"?2:1]}</td><td>${x?x[0]+"–"+x[1]:r[4].replace(/&lt;/g,"<")}</td><td>${r[3]}</td><td>${e[0]}</td><td>${e[1]}</td></tr>`}).join("")).join("");
+ $("refR").innerHTML=`<table class="tbl"><tr><th>${t("cM")}</th><th>${t("cR")}</th><th>${t("cU")}</th><th>${t("edL")}</th><th>${t("edH")}</th></tr>${rows}</table>`;
+ $("refX").innerHTML=X.filter(x=>!q||(x[0]+x[1].join(" ")).toLowerCase().includes(q)).map(x=>`<div class="card xc"><h3>${x[0]}</h3><ul>${x[1].map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}
+let sub=1;function sb(n){sub=n;$("refR").classList.toggle("hide",n!==1);$("refX").classList.toggle("hide",n!==2);$("r1").className="btn"+(n===1?"":" ghost");$("r2").className="btn"+(n===2?"":" ghost")}
+$("r1").onclick=()=>sb(1);$("r2").onclick=()=>sb(2);$("qs").oninput=ref;
+$("qa").onclick=()=>{const v=parseFloat($("qv").value);if(isNaN(v))return;vals[$("qm").value]=v;$("qv").value="";vchips();pats();flags()};
+$("cp").onclick=()=>{const ks=[].concat(...G.map(g=>g[2].map(r=>r[0]))).filter(k=>vals[k]!==undefined),tx=[[t("cM"),t("cV"),t("cR"),t("cS")].join("\t")].concat(ks.map(k=>{const s=stat(k,vals[k]),l=s?SL[s]:null;return[M[k][L==="zh"?2:1],fmt(vals[k])+" "+M[k][3],M[k][4].replace(/&lt;/g,"<"),l?t(l[0]):"—"].join("\t")})).join("\n");
+ try{navigator.clipboard.writeText(tx).then(()=>$("cpm").textContent=t("cpm"))}catch(e){$("cpm").textContent=""}};
+function lang2(){$("t3").textContent=t("t3");$("t4").textContent=t("t4");$("l3x").textContent=$("l4x").textContent=t("sx");$("l3m").textContent=t("l3m");$("l3v").textContent=t("v");$("qa").textContent=t("qa");$("cp").textContent=t("cp");$("l3c").textContent=t("c3");$("l4s").textContent=t("srch");$("r1").textContent=t("r1");$("r2").textContent=t("r2");
+ ["sx3","sx4"].forEach(i=>{$(i).options[0].text=t("F");$(i).options[1].text=t("Mm");$(i).value=$("sx").value});
+ const c=$("qm").value;$("qm").innerHTML=$("mk").innerHTML;if(c)$("qm").value=c;flags();ref();sb(sub)}
+lang();
+</script>
+<script>
+(function(){
+  var SUN='<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4.14" fill="currentColor"/><path d="M12 4.4V1.8M12 19.6v2.6M4.4 12H1.8M19.6 12h2.6M6.63 6.63L4.79 4.79M17.37 17.37l1.84 1.84M6.63 17.37l-1.84 1.84M17.37 6.63l1.84-1.84" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646z"/></svg>';
+  var KEY='rw-theme';
+  var btn=document.getElementById('rw-theme-btn');
+  function isDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  function icon(){btn.innerHTML=isDark()?SUN:MOON}
+  function toggle(){var d=!isDark();document.documentElement.setAttribute('data-theme',d?'dark':'light');try{localStorage.setItem(KEY,d?'dark':'light')}catch(e){}icon()}
+  var t='light';try{t=localStorage.getItem(KEY)||'light'}catch(e){}
+  document.documentElement.setAttribute('data-theme',t);icon();
+  btn.addEventListener('click',function(){toggle();btn.blur()});
+})();
+</script>
+</body>
+</html>
