@@ -48,7 +48,10 @@ select,input{width:100%;font:500 16px Inter,sans-serif;padding:11px 12px;border:
 .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .row:last-child{border:0}
 .btn{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.danger{background:#B3261E;border-color:#B3261E;color:#fff;font-weight:600}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.rc{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.rc .note{margin:0}
+.btn.big{padding:10px 22px;font-size:14px;box-shadow:0 1px 4px rgba(179,38,30,.35)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12px}
 .chip.ok{color:var(--ok);font-weight:600}.chip.bad{color:var(--bad)}.chip.na{color:var(--mute)}
@@ -72,6 +75,20 @@ select,input{width:100%;font:500 16px Inter,sans-serif;padding:11px 12px;border:
 .xc{padding:22px}.xc h3{margin-bottom:12px}.xc ul{line-height:1.65;padding-left:20px}.xc li{margin-bottom:8px}.xc li:last-child{margin-bottom:0}
 .hide{display:none}
 footer{color:var(--mute);font-size:11px;margin-top:20px}
+@media(max-width:560px){
+header{align-items:center;gap:8px;padding-bottom:10px}
+.brand{gap:9px;flex:1;min-width:0}
+.logo{width:34px;height:34px}.logo svg{width:19px;height:19px}
+h1{font-size:21px;line-height:1.08}
+.sub{font-size:9px;letter-spacing:1.1px;line-height:1.35;margin-top:3px}
+.ctl{gap:5px;flex:none}
+.cap{display:grid;grid-template-columns:1fr 1fr;padding:2px}.cap .sep{display:none}
+.cap button{padding:6px 9px;font-size:10.5px;letter-spacing:.3px;white-space:nowrap;text-align:center}
+.tabs{flex-wrap:nowrap;gap:6px;margin:14px -16px 12px;padding:0 16px 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-padding:0 16px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;padding:8px 14px;font-size:12.5px}
+}
+@media(max-width:400px){h1{font-size:19px}.sub{font-size:8.5px;letter-spacing:.9px}.cap button{padding:5px 7px;font-size:10px}.ctl{gap:4px}.brand{gap:8px}.logo{width:30px;height:30px}.logo svg{width:17px;height:17px}}
 </style>
 </head>
 <body>
@@ -105,13 +122,13 @@ footer{color:var(--mute);font-size:11px;margin-top:20px}
 <section id="p3" class="hide">
  <div class="card"><label id="l3i"></label><textarea id="imt" rows="4" style="width:100%;margin:8px 0;font:13px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)"></textarea>
   <input type="file" id="imf" accept=".csv,.tsv,.txt,text/csv,text/plain" style="max-width:100%;font-size:13px">
-  <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn" id="imb"></button><button class="btn ghost" id="imtp"></button><button class="btn ghost" id="imx"></button><span class="note" id="imm"></span></div><div class="scroll" id="imu"></div></div>
+  <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn" id="imb"></button><button class="btn ghost" id="imtp"></button><button class="btn ghost" id="imx"></button><button class="btn danger" id="imc"></button><span class="note" id="imm"></span></div><div class="scroll" id="imu"></div></div>
  <div class="card"><div class="grid">
   <div><label id="l3x"></label><select id="sx3"><option value="f"></option><option value="m"></option></select></div>
   <div><label id="l3m"></label><select id="qm"></select></div>
   <div><label id="l3v"></label><input id="qv" type="number" inputmode="decimal" step="any" placeholder="0.00"></div>
-  <div style="align-self:end"><button class="btn" id="qa"></button></div></div></div>
- <div class="card"><div class="scroll" id="flags"></div><div style="margin-top:12px"><button class="btn ghost" id="cp"></button> <span class="note" id="cpm"></span></div></div>
+  <div style="align-self:end;height:46px;display:flex;align-items:center;justify-content:flex-start"><button class="btn" id="qa" style="padding:11px 24px"></button></div></div></div>
+ <div class="card"><div class="rh"><b id="rcount"></b><span class="rc"><span class="note" id="clm"></span><button class="btn danger big" id="imc2"></button></span></div><div class="scroll" id="flags"></div><div style="margin-top:12px"><button class="btn ghost" id="cp"></button> <span class="note" id="cpm"></span></div></div>
  <div class="card"><label id="l3c"></label><div class="scroll" id="calcs"></div><div class="note" id="dh"></div></div>
 </section>
 <section id="p4" class="hide">
@@ -214,8 +231,10 @@ const P=[
 ["Reactive hypoglycemia","反应性低血糖",[["GLU","d",75],["A1C","d",3],["LDH","d",140]]]];
 const T={en:{h:"Blood Chemistry Converter",sub:"Functional lab units · US standard",t1:"Unit converter",t2:"Pattern check",m:"Marker",f:"From unit",t:"Convert to",v:"Value",a:"All units",add:"Use in pattern check →",added:"Added to pattern check",rg:"Functional range",us:"US",sx:"Sex",so:"Show",F:"Female",Mm:"Male",all:"All patterns",hit:"Matches only (≥ 50%)",h2:"Add results from the converter. Cut-offs come from the patterns guide.",none:"No values yet. Convert a result and tap “Use in pattern check”.",Full:"Full",Strong:"Strong",Partial:"Partial",Weak:"Weak",NoData:"No data",fx:"Factor",ft:"Informational support for practitioner review, not a diagnosis. Check factors against your lab’s units.",same:"Same unit"},
 zh:{h:"血液生化单位换算",sub:"功能医学检验单位 · 美制标准",t1:"单位换算",t2:"模式核对",m:"指标",f:"原单位",t:"换算为",v:"数值",a:"全部单位",add:"加入模式核对 →",added:"已加入模式核对",rg:"功能范围",us:"美制",sx:"性别",so:"显示",F:"女",Mm:"男",all:"全部模式",hit:"仅显示匹配（≥ 50%）",h2:"从换算器添加结果，临界值来自模式指南。",none:"暂无数值。请先换算，再点击“加入模式核对”。",Full:"完全匹配",Strong:"高度匹配",Partial:"部分匹配",Weak:"弱",NoData:"无数据",fx:"换算系数",ft:"仅供执业者参考，不作诊断。请核对实验室所用单位。",same:"单位相同"}};
-Object.assign(T.en,{im:"Import results from CSV",ib:"Import",itp:"Template",iex:"Export CSV",iph:"Paste CSV here (marker,value,unit,flag) or choose a file",iok:(n,m)=>`Imported ${n} of ${m} rows`,iun:"Not matched (check the name or unit)",ino:"No marker and value columns found",ias:"unit assumed US",ilm:"Imported as the number shown, not as a limit",ibd:"Row",ire:"Reason",inm:"Marker not recognised",inu:"Unit not recognised",inv:"Value is not a number",t3:"Flag checker",t4:"Quick reference",l3m:"Add a result (US units)",qa:"Add",cp:"Copy table",cpm:"Copied",c3:"Ratios & calculators",cM:"Marker",cV:"Value",cR:"Range",cS:"Status",ok:"In range",lo:"LOW ↓",hi:"HIGH ↑",el:"🔍 Borderline (trending low)",eh:"🔍 Upper limit (trending high)",r1:"Ranges & edges",r2:"Cross-marker",srch:"Search",edL:"Trending low ≤",edH:"Trending high ≥",cU:"Unit",dh:"Dehydration check: high markers",dh3:"Consider hydration status before reading these as pathology.",need:"needs more values",none3:"No values yet. Add a result above, or use the converter."});
-Object.assign(T.zh,{im:"从 CSV 导入结果",ib:"导入",itp:"模板",iex:"导出 CSV",iph:"在此粘贴 CSV（marker,value,unit,flag）或选择文件",iok:(n,m)=>`已导入 ${n} / ${m} 行`,iun:"未匹配（请检查名称或单位）",ino:"未找到指标列和数值列",ias:"单位按美制假定",ilm:"按所示数字导入，未作为界限值处理",ibd:"行",ire:"原因",inm:"无法识别指标",inu:"无法识别单位",inv:"数值不是数字",t3:"标记检查",t4:"速查",l3m:"添加结果（美制单位）",qa:"添加",cp:"复制表格",cpm:"已复制",c3:"比值与计算",cM:"指标",cV:"数值",cR:"范围",cS:"状态",ok:"正常",lo:"偏低 ↓",hi:"偏高 ↑",el:"🔍 临界（偏低趋势）",eh:"🔍 上限（偏高趋势）",r1:"范围与临界",r2:"交叉关系",srch:"搜索",edL:"偏低趋势 ≤",edH:"偏高趋势 ≥",cU:"单位",dh:"脱水检查：偏高指标",dh3:"解读为病理前，请先考虑水合状态。",need:"需要更多数值",none3:"暂无数值。请在上方添加结果，或使用换算器。"});
+Object.assign(T.en,{im:"Import results from CSV",ib:"Import",itp:"Template",iex:"Export CSV",iph:"Paste CSV here (marker,value,unit,flag) or choose a file",iok:(n,m)=>`Imported ${n} of ${m} rows`,iun:"Not matched (check the name or unit)",ino:"No marker and value columns found",ias:"unit assumed US",ilm:"Imported as the number shown, not as a limit",ibd:"Row",ire:"Reason",inm:"Marker not recognised",inu:"Unit not recognised",inv:"Value is not a number",idu:"Duplicate marker (first value kept)",irt:"Calculated ratio (the dashboard works it out)",icl:"Clear all",icf:"Clear all results?",t3:"Flag checker",t4:"Quick reference",l3m:"Add a result (US units)",qa:"Add",cp:"Copy table",cpm:"Copied",c3:"Ratios & calculators",cM:"Marker",cV:"Value",cR:"Range",cS:"Status",ok:"In range",lo:"LOW ↓",hi:"HIGH ↑",el:"🔍 Borderline (trending low)",eh:"🔍 Upper limit (trending high)",r1:"Ranges & edges",r2:"Cross-marker",srch:"Search",edL:"Trending low ≤",edH:"Trending high ≥",cU:"Unit",dh:"Dehydration check: high markers",dh3:"Consider hydration status before reading these as pathology.",need:"needs more values",none3:"No values yet. Add a result above, or use the converter."});
+Object.assign(T.en,{clrd:"All results cleared.",und:"Undo",clrn:"Nothing to clear.",rs:n=>n+(n===1?" result":" results"),iab:"Absolute count not supported (use the % value)"});
+Object.assign(T.zh,{clrd:"已全部清除。",und:"撤销",clrn:"没有可清除的内容。",rs:n=>n+" 项结果",iab:"不支持绝对计数（请使用百分比 % 数值）"});
+Object.assign(T.zh,{im:"从 CSV 导入结果",ib:"导入",itp:"模板",iex:"导出 CSV",iph:"在此粘贴 CSV（marker,value,unit,flag）或选择文件",iok:(n,m)=>`已导入 ${n} / ${m} 行`,iun:"未匹配（请检查名称或单位）",ino:"未找到指标列和数值列",ias:"单位按美制假定",ilm:"按所示数字导入，未作为界限值处理",ibd:"行",ire:"原因",inm:"无法识别指标",inu:"无法识别单位",inv:"数值不是数字",idu:"重复指标（保留第一个值）",irt:"计算比值（由系统自动计算）",icl:"全部清除",icf:"清除所有结果？",t3:"标记检查",t4:"速查",l3m:"添加结果（美制单位）",qa:"添加",cp:"复制表格",cpm:"已复制",c3:"比值与计算",cM:"指标",cV:"数值",cR:"范围",cS:"状态",ok:"正常",lo:"偏低 ↓",hi:"偏高 ↑",el:"🔍 临界（偏低趋势）",eh:"🔍 上限（偏高趋势）",r1:"范围与临界",r2:"交叉关系",srch:"搜索",edL:"偏低趋势 ≤",edH:"偏高趋势 ≥",cU:"单位",dh:"脱水检查：偏高指标",dh3:"解读为病理前，请先考虑水合状态。",need:"需要更多数值",none3:"暂无数值。请在上方添加结果，或使用换算器。"});
 let L="en",vals={},tab=1;
 const $=i=>document.getElementById(i),t=k=>T[L][k];
 const fmt=x=>{if(!isFinite(x))return"—";const a=Math.abs(x);return +(a>=100?x.toFixed(1):a>=1?x.toPrecision(4):x.toPrecision(3))+""};
@@ -247,7 +266,7 @@ function pats(){const sx=$("sx").value==="m"?0:1,only=$("so").value==="1";let h=
   h+=`<div class="card pat ${lab}"><h3><span>${L==="zh"?p[1]:p[0]}</span><span class="tag ${lab}">${t(lab)}${n?" · "+ok+"/"+n:""}</span></h3><div class="chips">${ch}</div></div>`});
  $("pats").innerHTML=h}
 function vchips(){const k=Object.keys(vals);$("vals").innerHTML=k.length?k.map(x=>`<span class="chip">${M[x][L==="zh"?2:1]}: ${fmt(vals[x])} ${M[x][3]}<b data-k="${x}">×</b></span>`).join(""):`<span class="note">${t("none")}</span>`}
-function show(n){tab=n;[1,2,3,4].forEach(i=>$("p"+i).classList.toggle("hide",i!==n));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",+b.dataset.t===n))}
+function show(n){tab=n;[1,2,3,4].forEach(i=>$("p"+i).classList.toggle("hide",i!==n));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",+b.dataset.t===n));const ab=document.querySelector(".tab.on"),tb=ab&&ab.parentNode;if(tb&&tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:ab.offsetLeft-(tb.clientWidth-ab.offsetWidth)/2,behavior:"smooth"})}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(+b.dataset.t));
 $("bl").onclick=()=>{L="en";lang()};$("bz").onclick=()=>{L="zh";lang()};
 $("mk").onchange=()=>fillUnits(false);$("fu").onchange=calc;$("tu").onchange=calc;$("vl").oninput=calc;
@@ -265,7 +284,7 @@ function marg(k,lo,hi){if(k==="MONO")return[0,hi-6.5];if(k==="EOS")return[0,hi-2
 function stat(k,v){const r=rng(k);if(!r)return null;const[lo,hi]=r,[a,b]=marg(k,lo,hi);
  return v<lo?"LOW":v>hi?"HIGH":lo>0&&v<=lo+a?"EDGEL":v>=hi-b?"EDGEH":"OK"}
 const SL={LOW:["lo","LOW"],HIGH:["hi","HIGH"],EDGEL:["el","EDGE"],EDGEH:["eh","EDGE"],OK:["ok","OK"]};
-function flags(){const ks=[].concat(...G.map(g=>g[2].map(r=>r[0]))).filter(k=>vals[k]!==undefined);
+function flags(){const ks=[].concat(...G.map(g=>g[2].map(r=>r[0]))).filter(k=>vals[k]!==undefined);$("rcount").textContent=t("rs")(ks.length);
  $("flags").innerHTML=ks.length?`<table class="tbl"><tr><th>${t("cM")}</th><th>${t("cV")}</th><th>${t("cR")}</th><th>${t("cS")}</th></tr>`+ks.map(k=>{const r=M[k],s=stat(k,vals[k]),l=s?SL[s]:null;
   return `<tr><td>${r[L==="zh"?2:1]}</td><td>${fmt(vals[k])} ${r[3]}</td><td>${r[4].replace(/&lt;/g,"<")}</td><td class="st ${l?l[1]:""}">${l?t(l[0]):"—"}</td></tr>`}).join("")+"</table>":`<div class="note">${t("none3")}</div>`;
  const C=[["TG / HDL",v=>v.TG/v.HDL,0,2,"&lt; 2 (ideal ~1)"],["HDL / Total chol",v=>v.HDL/v.CHOL,.24,1e9,"≥ 0.24"],["Glucose : Insulin",v=>v.GLU/v.INS,6,1e9,"&lt; 6 = IR"],["AST / ALT",v=>v.AST/v.ALT,0,2,"&gt; 2 = alcohol pattern"],["Anion gap",v=>v.NA+v.K-v.CO2-v.CL,7,12,"7–12"],["FT3 / RT3",v=>v.FT3/v.RT3*100,20,1e9,"≥ 20"],["BUN / Creatinine",v=>v.BUN/v.CREA,10,16,"10–16 (ref.)"],["A/G",v=>v.ALB/v.GLOB,1.5,2,"1.5–2.0 (ref.)"],["TT3 / RT3",v=>v.TT3/v.RT3,10,14,"10–14 (ref.)"],["HOMA-IR",v=>v.GLU*v.INS/405,null,null,"—"]];
@@ -341,26 +360,82 @@ function langI0(){}
 
 const nz=x=>x.toLowerCase().replace(/₂/g,"2").replace(/[^a-z0-9\u4e00-\u9fff]/g,""),IX={};
 G.forEach(g=>g[2].forEach(r=>{const c=r[0];[c,r[1],r[1].replace(/\s*\(.*?\)/g,""),(r[1].match(/\((.*?)\)/)||[])[1],r[2]].concat(r[1].split(" / ")).forEach(x=>{if(x&&!IX[nz(x)])IX[nz(x)]=c})}));
-Object.entries({aspartateaminotransferase:"AST",alanineaminotransferase:"ALT",gammagt:"GGT",gammaglutamyltransferase:"GGT",alkphos:"ALP",alkalinephosphatase:"ALP",lactatedehydrogenase:"LDH",bicarbonate:"CO2",totalco2:"CO2",totalcholesterol:"CHOL",tc:"CHOL",triglyceride:"TG",trig:"TG",hdlc:"HDL",ldlc:"LDL",haemoglobin:"HGB",hb:"HGB",platelet:"PLT",neutrophil:"NEUT",lymphocyte:"LYMPH",monocyte:"MONO",eosinophil:"EOS",basophil:"BASO",bloodureanitrogen:"BUN",ureanitrogen:"BUN",urea:"BUN",carbondioxide:"CO2",phosphate:"PHOS",protein:"TP",totalbilirubin:"BILI",urate:"UA",fastingglucose:"GLU",serumiron:"FE",tsat:"SAT",ironsaturation:"SAT",totaliron:"FE",totalironbindingcapacity:"TIBC",totalt4:"TT4",totalt3:"TT3",thyroxine:"TT4",vitamind25oh:"VITD","25hydroxyvitamind":"VITD","25ohvitamind":"VITD",vitd:"VITD",fastinginsulin:"INS",hba1c:"A1C",glycatedhemoglobin:"A1C",hemoglobina1c:"A1C",hscrp:"CRP",creactiveprotein:"CRP",vitaminb12:"B12",cobalamin:"B12",folicacid:"FOL",rbcmagnesium:"MG",whitebloodcell:"WBC",redbloodcell:"RBC",aniongap:"AG",hematocrit:"HCT"}).forEach(([k,v])=>{if(!IX[k])IX[k]=v});
-const UA={"10e3/ul":"103/ul","k/ul":"103/ul","10e9/l":"109/l","10e12/l":"1012/l","10e6/ul":"106/ul","m/ul":"106/ul","u/l":"iu/l","l/l":"l/lfraction","pct":"%"};
+Object.entries({aspartateaminotransferase:"AST",alanineaminotransferase:"ALT",gammagt:"GGT",gammaglutamyltransferase:"GGT",alkphos:"ALP",alkalinephosphatase:"ALP",lactatedehydrogenase:"LDH",bicarbonate:"CO2",totalco2:"CO2",totalcholesterol:"CHOL",tc:"CHOL",triglyceride:"TG",trig:"TG",hdlc:"HDL",ldlc:"LDL",haemoglobin:"HGB",hb:"HGB",platelet:"PLT",neutrophil:"NEUT",lymphocyte:"LYMPH",monocyte:"MONO",eosinophil:"EOS",basophil:"BASO",bloodureanitrogen:"BUN",ureanitrogen:"BUN",urea:"BUN",carbondioxide:"CO2",phosphate:"PHOS",protein:"TP",totalbilirubin:"BILI",urate:"UA",fastingglucose:"GLU",serumiron:"FE",tsat:"SAT",ironsaturation:"SAT",totaliron:"FE",totalironbindingcapacity:"TIBC",totalt4:"TT4",totalt3:"TT3",thyroxine:"TT4",vitamind25oh:"VITD","25hydroxyvitamind":"VITD","25ohvitamind":"VITD",vitd:"VITD",fastinginsulin:"INS",hba1c:"A1C",glycatedhemoglobin:"A1C",hemoglobina1c:"A1C",hscrp:"CRP",creactiveprotein:"CRP",vitaminb12:"B12",cobalamin:"B12",folicacid:"FOL",rbcmagnesium:"MG",whitebloodcell:"WBC",redbloodcell:"RBC",aniongap:"AG",hematocrit:"HCT",glu1:"GLU",ci:"CL",p:"PHOS",tbil:"BILI",rgt:"GGT",ygt:"GGT",gammaglutamyltransferase:"GGT",highdensitylipoproteincholesterol:"HDL",lowdensitylipoproteincholesterol:"LDL",rdwcv:"RDW",redcelldistributionwidth:"RDW",meancorpuscularvolume:"MCV",meancorpuscularhemoglobin:"MCH",meancorpuscularhemoglobinconcentration:"MCHC",whitebloodcellcount:"WBC",redbloodcellcount:"RBC",plateletcount:"PLT",nepct:"NEUT",neutrophilpercentage:"NEUT",lympct:"LYMPH",lymphocytepercentage:"LYMPH",mopct:"MONO",monocytepercentage:"MONO",eopct:"EOS",eosinophilpercentage:"EOS",bapct:"BASO",basophilpercentage:"BASO",fer:"FERR",thyroidstimulatinghormone:"TSH",freethyroxine:"FT4",freetriiodothyronine:"FT3",triiodothyronine:"TT3",t4:"TT4",t3:"TT3","25ohd":"VITD","25ohd3":"VITD",vitamind3:"VITD",vitamind2:"VITD",calcidiol:"VITD","25hydroxyvitamind3":"VITD",fg:"FIB",hcy:"HCY",fol:"FOL",ua:"UA",alb:"ALB",glb:"GLOB",globulin:"GLOB",tp:"TP",alt:"ALT",ast:"AST",alp:"ALP",ldh:"LDH",psa:"PSA",inr:"INR",totalbilirubintbil:"BILI"}).forEach(([k,v])=>{if(!IX[k]&&M[v])IX[k]=v});
+const UA={"10e3/ul":"103/ul","k/ul":"103/ul","10e9/l":"109/l","10e12/l":"1012/l","10e6/ul":"106/ul","m/ul":"106/ul","u/l":"iu/l","l/l":"l/lfraction","pct":"%","thousand/ul":"103/ul","thou/ul":"103/ul","million/ul":"106/ul","mil/ul":"106/ul","mcg/dl":"ug/dl","mcg/l":"ug/l","mcg/ml":"ug/ml","miu/ml":"uiu/ml"};
 const un=x=>{x=x.toLowerCase().replace(/[µμ]/g,"u").replace(/³/g,"3").replace(/⁶/g,"6").replace(/⁹/g,"9").replace(/¹²/g,"12").replace(/[×x*^()\s]/g,"");return UA[x]||x};
-function csv(tx){const d=[["\t","\t"],[";",";"],[",",","]].map(a=>[a[0],(tx.split("\n")[0].split(a[0]).length)]).sort((a,b)=>b[1]-a[1])[0][0],R=[];let r=[],c="",q=0;
+/* ---- smarter marker-name matching (lab-report wording varies a lot) ---- */
+const NOISE=/\b(serum|plasma|blood|level|levels|fasting|calculated|calc|quantitative|quant|s|p)\b/gi;
+const BLOCK=/\b(urine|urinary|ionized|ionised|vldl|non ?hdl|apo ?[ab]|particle|egfr|gfr|clearance|ratio|index|uptake|rdw ?sd)\b|(in)?direct bili|bilirubin (in)?direct|\b1 ?25\b|dihydroxy|calcitriol|比值|比率/;
+const RXT=[[/vit(amin)?\.? ?d|25 ?(oh|hydroxy)|calcidiol|25羟|维生素 ?d|维他命 ?d/,"VITD"],
+[/a1c|glycated|glycosylated|glycohemoglobin|糖化/,"A1C"],[/hdl|高密度/,"HDL"],[/ldl|低密度/,"LDL"],[/triglycerid|甘油三酯/,"TG"],[/cholesterol|胆固醇/,"CHOL"],
+[/glucose|葡萄糖/,"GLU"],[/insulin|胰岛素/,"INS"],[/creatinine|肌酐/,"CREA"],[/urea|\bbun\b|尿素/,"BUN"],[/uric acid|urate|尿酸/,"UA"],
+[/sodium|\bna\b/,"NA"],[/potassium/,"K"],[/chloride/,"CL"],[/\bco2\b|carbon dioxide|bicarbonate/,"CO2"],[/calcium/,"CA"],[/phosph/,"PHOS"],
+[/albumin/,"ALB"],[/globulin/,"GLOB"],[/total protein|protein total|^protein$/,"TP"],[/bilirubin/,"BILI"],[/alk(aline)? ?phos|\balp\b/,"ALP"],
+[/lactate dehydrogenase|\bldh\b/,"LDH"],[/\bast\b|sgot|aspartate/,"AST"],[/\balt\b|sgpt|alanine/,"ALT"],[/\bggt\b|gamma/,"GGT"],
+[/white blood|leukocyte|\bwbc\b/,"WBC"],[/red blood|erythrocyte|\brbc\b/,"RBC"],[/hemoglobin|haemoglobin|\bhgb\b/,"HGB"],[/hematocrit|haematocrit|\bhct\b|\bpcv\b/,"HCT"],
+[/mchc/,"MCHC"],[/\bmch\b/,"MCH"],[/\bmcv\b/,"MCV"],[/\brdw\b/,"RDW"],[/platelet|\bplt\b/,"PLT"],
+[/neutrophil|\bneut\b/,"NEUT"],[/lymphocyte|\blymph\b/,"LYMPH"],[/monocyte|\bmono\b/,"MONO"],[/eosinophil|\beos\b/,"EOS"],[/basophil|\bbaso\b/,"BASO"],
+[/tibc|iron binding|binding capacity/,"TIBC"],[/saturation|\bsat\b|tsat/,"SAT"],[/ferritin/,"FERR"],[/\biron\b|\bfe\b/,"FE"],
+[/\btsh\b|thyroid stimulating/,"TSH"],[/(reverse.*t3)|(t3.*reverse)|\brt3\b/,"RT3"],
+[/(free.*(t4|thyroxine))|((t4|thyroxine).*free)|\bft4\b/,"FT4"],[/(free.*(t3|triiodo))|((t3|triiodo).*free)|\bft3\b/,"FT3"],
+[/thyroxine|\bt4\b|\btt4\b/,"TT4"],[/triiodo|\bt3\b|\btt3\b/,"TT3"],
+[/homocysteine/,"HCY"],[/crp|c reactive/,"CRP"],[/\bb ?12\b|cobalamin/,"B12"],[/folate|folic/,"FOL"],[/magnesium/,"MG"],[/\bpsa\b|prostate specific/,"PSA"],[/fibrinogen/,"FIB"]];
+const isBlocked=nm=>BLOCK.test(nm.toLowerCase().replace(/[(),;:*_\-\/]/g," ").replace(/\s+/g," ").trim());
+function lookup(nm){
+ const base=nm.replace(/%/g," pct ").replace(/#/g," abs ").replace(/\s+/g," ").trim(),
+ s=base.toLowerCase().replace(/[(),;:*_\-\/]/g," ").replace(/\s+/g," ").trim();
+ if(!s||BLOCK.test(s))return;
+ if(/\b(free|reverse)\b/.test(s)){for(const[re,c]of RXT)if(re.test(s))return c;return}
+ if(/magnesium/.test(s)&&/\b(serum|plasma|s|p)\b/.test(s)&&!/rbc|red/.test(s))return;
+ const tr=[base,base.replace(/\s*\(.*?\)/g,"")];
+ (base.match(/\((.*?)\)/g)||[]).forEach(q=>q.slice(1,-1).split(/\s*[\/,]\s*/).forEach(x=>tr.push(x)));
+ const pp=base.split(",").map(x=>x.trim()).filter(Boolean);if(pp.length>1)tr.push(pp.join(" "),pp.slice().reverse().join(" "));
+ tr.slice().forEach(x=>tr.push(x.replace(NOISE," ").replace(/\btotal\b/gi," ")));
+ for(const x of tr){const c=IX[nz(x)];if(c)return c}
+ for(const[re,c]of RXT)if(re.test(s))return c}
+function unitFor(code,ut){const u=units(M[code]);if(!ut)return u[0];const k=un(ut);
+ return u.find(o=>un(o[0])===k)||u.find(o=>un(o[0])==="urea"+k)||(k==="l/lfraction"?u.find(o=>/fraction/.test(o[0])):0)||null}
+function resolve(nm,raw,ut){
+ if(/\bratio\b|比值|比率/i.test(nm))return{e:[nm,t("irt")]};
+ const code=lookup(nm);if(!code)return{e:[nm,t("inm")]};
+ const m=raw.match(/\d[\d.,]*|\.\d+/);if(!m)return{e:[nm+" = "+raw,t("inv")]};
+ let vs=m[0].replace(/[.,]+$/,"");vs=/^\d+,\d{1,2}$/.test(vs)?vs.replace(",","."):vs.replace(/,/g,"");const v=parseFloat(vs);
+ if(isNaN(v))return{e:[nm+" = "+raw,t("inv")]};
+ if(!ut){const rs=raw.slice(m.index+m[0].length).trim().split(/\s+/)[0];if(/[\/%]|^(fl|pg)$/i.test(rs))ut=rs}
+ if(!ut){const pu=(nm.match(/\(([^)]*[\/%][^)]*)\)/)||[])[1];if(pu)ut=pu}
+ if(/^(NEUT|LYMPH|MONO|EOS|BASO)$/.test(code)&&(/#|absolute|\babs\b/i.test(nm)||/\/\s*[uµμ]?l/i.test(ut)))return{e:[nm+(ut?" ("+ut+")":""),t("iab")]};
+ const a=unitFor(code,ut);if(!a)return{e:[nm+" ("+ut+")",t("inu")]};
+ return{code,v:a[1]*v+a[2],lim:/^\s*[<>≤≥]/.test(raw)?nm+" "+raw:0}}
+/* free-text lines such as "Vitamin D, 25-OH  38 ng/mL  30-100" (no header, no commas needed) */
+function freeParse(line){for(const re of[/[|;:\t"]/g,/[|;:\t",]/g]){const tk=line.replace(re," ").trim().split(/\s+/);
+ for(let i=1;i<tk.length;i++){if(!/^[<>≤≥~]?=?\d[\d.,]*$/.test(tk[i])||(tk[i+1]&&/^\d/.test(tk[i+1])&&!/^\d[\d.,]*([-–]\d[\d.,]*)?$/.test(tk[i+1])))continue;
+  const c=tk[i+1]&&!/^[<>≤≥~]?=?\d/.test(tk[i+1])?tk[i+1].replace(/[,;]+$/,""):"",r=resolve(tk.slice(0,i).join(" "),tk[i],c);if(!r.e)return r}}}
+function csv(tx){const L0=tx.split(/\r?\n/).filter(x=>x.trim()).slice(0,6),b=[["\t"],[";"],["|"],[","]].map(a=>[a[0],L0.reduce((s,l)=>s+l.split(a[0]).length-1,0)]).sort((a,b)=>b[1]-a[1])[0],d=b[1]?b[0]:"\u0001",R=[];let r=[],c="",q=0;
  for(let i=0;i<tx.length;i++){const ch=tx[i];if(q){if(ch=='"'){if(tx[i+1]=='"'){c+='"';i++}else q=0}else c+=ch}else if(ch=='"')q=1;else if(ch===d){r.push(c);c=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&tx[i+1]=="\n")i++;r.push(c);c="";R.push(r);r=[]}else c+=ch}
  r.push(c);R.push(r);return R.filter(x=>x.some(y=>y.trim()))}
-function imp(tx){const R=csv(tx.replace(/^\uFEFF/,""));if(!R.length)return;const h=R[0].map(x=>nz(x));
- let ci=h.findIndex(x=>/^(marker|test|analyte|name|component|指标|项目|标记)/.test(x)),cv=h.findIndex(x=>/^(value|result|数值|结果)/.test(x)),cu=h.findIndex(x=>/^(unit|单位)/.test(x)),st=1;
- if(ci<0||cv<0){if(R[0].length>1&&!isNaN(parseFloat(R[0][1])))[ci,cv,cu,st]=[0,1,2,0];else{$("imm").textContent=t("ino");return}}
- let ok=0,bad=[],lim=[];const rows=R.slice(st);
- rows.forEach((x,i)=>{const nm=(x[ci]||"").trim(),raw=(x[cv]||"").trim(),ut=cu>=0?(x[cu]||"").trim():"";if(!nm&&!raw)return;
-  const code=IX[nz(nm)];if(!code){bad.push([nm,t("inm")]);return}
-  let vs=raw.replace(/^[<>≤≥~]=?\s*/,"");vs=/^\d+,\d{1,2}$/.test(vs)?vs.replace(",","."):vs.replace(/,/g,"");const v=parseFloat(vs);if(isNaN(v)){bad.push([nm+" = "+raw,t("inv")]);return}
-  const r=M[code],u=units(r);let a;if(!ut)a=u[0];else{const k=un(ut);a=u.find(o=>un(o[0])===k)||u.find(o=>un(o[0])==="urea"+k)||(k==="l/lfraction"?u.find(o=>/fraction/.test(o[0])):0)}
-  if(!a){bad.push([nm+" ("+ut+")",t("inu")]);return}
-  vals[code]=a[1]*v+a[2];ok++;if(/^[<>≤≥]/.test(raw))lim.push(nm+" "+raw)});
- vchips();pats();flags();$("imm").textContent=t("iok")(ok,ok+bad.length);
+function imp(tx){tx=tx.replace(/^\uFEFF/,"");let ok=0,bad=[],lim=[],seen={};
+ const put=(r,label)=>{if(r.e){bad.push(r.e);return}if(seen[r.code]){bad.push([label,t("idu")]);return}vals[r.code]=r.v;seen[r.code]=1;ok++;if(r.lim)lim.push(r.lim)},
+ R=csv(tx),fnd=(h,re,ex)=>h.findIndex(x=>re.test(x)&&!(ex&&ex.test(x)));
+ let hi=-1,ci=-1,cv=[],cu=-1;
+ for(let i=0;i<Math.min(R.length,8);i++){const h=R[i].map(nz),a=fnd(h,/^(marker|test|analyte|name|component|biomarker|parameter|investigation|item|指标|项目|标记|检测|检验)/),b=[fnd(h,/(value|result|数值|结果)/,/ref|range|prev|prior|flag|unit|date|参考|范围|单位|提示|日期/)].filter(z=>z>=0);
+  if(!b.length)h.forEach((x,z)=>{if(/^(in|out|within|outside|above|below)(of)?(range|reference)/.test(x))b.push(z)});
+  if(a>=0&&b.length&&b.indexOf(a)<0){hi=i;ci=a;cv=b;cu=fnd(h,/(unit|单位)/);break}}
+ const row=x=>{const nm=(x[ci]||"").trim(),raw=(cv.map(z=>(x[z]||"").trim()).find(Boolean)||""),ut=cu>=0?(x[cu]||"").trim():"";if(!nm&&!raw)return;
+  let r=resolve(nm,raw,ut);if(r.e&&r.e[1]!==t("irt")&&!isBlocked(nm)){const f=freeParse(x.join(" "));if(f)r=f}put(r,nm)};
+ if(hi>=0)R.slice(hi+1).forEach(row);
+ else if(R.length&&R.slice(0,6).every(r=>r.length>1&&/^\s*[<>≤≥~]?=?\s*\d[\d.,]*(\s*[^\d\s-]\S*)?\s*$/.test(r[1]))){[ci,cv,cu]=[0,[1],2];R.forEach(row)}
+ else tx.split(/\r?\n/).forEach(l=>{if(!l.trim())return;const f=freeParse(l);if(f)put(f,l.trim());else if(/\d/.test(l)&&/[\/%]/.test(l)&&/[A-Za-z]/.test(l))bad.push([l.trim().slice(0,70),t("inm")])});
+ vchips();pats();flags();$("imm").textContent=ok||bad.length?t("iok")(ok,ok+bad.length):t("ino");
  $("imu").innerHTML=(lim.length?`<div class="note" style="margin-top:10px">${t("ilm")}: ${lim.join("; ").replace(/</g,"&lt;")}</div>`:"")+(bad.length?`<div class="note" style="margin-top:10px">${t("iun")}</div><table class="tbl"><tr><th>${t("ibd")}</th><th>${t("ire")}</th></tr>`+bad.map(b=>`<tr><td>${b[0].replace(/</g,"&lt;")}</td><td>${b[1]}</td></tr>`).join("")+"</table>":"")}
 function dl(n,tx){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+tx],{type:"text/csv;charset=utf-8"}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
-function langI(){$("l3i").textContent=t("im");$("imt").placeholder=t("iph");$("imb").textContent=t("ib");$("imtp").textContent=t("itp");$("imx").textContent=t("iex")}
+function langI(){$("l3i").textContent=t("im");$("imt").placeholder=t("iph");$("imb").textContent=t("ib");$("imtp").textContent=t("itp");$("imx").textContent=t("iex");$("imc").textContent=$("imc2").textContent=t("icl")}
+let undoSnap=null;
+const clr=()=>{const had=Object.keys(vals).length||$("imt").value.trim();undoSnap=had?{v:Object.assign({},vals),t:$("imt").value}:null;
+ Object.keys(vals).forEach(k=>delete vals[k]);$("imt").value="";$("imf").value="";$("imu").innerHTML="";$("msg").textContent="";$("qv").value="";$("cpm").textContent="";
+ vchips();pats();flags();
+ [$("imm"),$("clm")].forEach(m=>{m.textContent=t(had?"clrd":"clrn")+" ";if(!had)return;const b=document.createElement("button");b.className="btn ghost";b.style.padding="3px 12px";b.textContent=t("und");
+  b.onclick=()=>{if(!undoSnap)return;Object.assign(vals,undoSnap.v);$("imt").value=undoSnap.t;undoSnap=null;$("imm").textContent="";$("clm").textContent="";vchips();pats();flags()};m.appendChild(b)})};
+$("imc").onclick=$("imc2").onclick=clr;
 $("imb").onclick=()=>imp($("imt").value);
 $("imf").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$("imt").value=rd.result;imp(rd.result)};rd.readAsText(f)};
 $("imtp").onclick=()=>dl("blood-chemistry-template.csv","marker,value,unit,flag\nGlucose,5.2,mmol/L,\nALT,28,U/L,\nWBC,5.8,10^3/uL,\n");
