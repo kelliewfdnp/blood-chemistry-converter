@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAF8F3;--card:#FFFFFF;--ink:#16293A;--mute:#64727E;--line:#E4DFD2;--accent:#1F6F80;--gold:#A98532;--ok:#2E7D52;--bad:#B5443A;--warn:#B07A1F;--chip:#F1ECDF;--hd:rgba(250,248,243,.92);--on:#16293A;--onfg:#FAF8F3;--gold2:#C3A062;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1A24;--card:#12263A;--ink:#EAE5D8;--mute:#93A3AF;--line:#24405A;--accent:#5CB8C9;--gold:#D4B062;--ok:#5FC08A;--bad:#E27A6F;--warn:#E0AE55;--chip:#173249;--hd:rgba(12,26,36,.92);--on:#D4B062;--onfg:#0C1A24;--gold2:#E5CE9F;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0C1A24;--card:#12263A;--ink:#EAE5D8;--mute:#93A3AF;--line:#24405A;--accent:#5CB8C9;--gold:#D4B062;--ok:#5FC08A;--bad:#E27A6F;--warn:#E0AE55;--chip:#173249;--hd:rgba(12,26,36,.92);--on:#D4B062;--onfg:#0C1A24;--gold2:#E5CE9F;color-scheme:dark}
+:root{--bg:#FAF8F3;--card:#FFFFFF;--ink:#16293A;--mute:#64727E;--line:#E4DFD2;--accent:#1F6F80;--gold:#A98532;--ok:#2E7D52;--bad:#B5443A;--warn:#B07A1F;--chip:#F1ECDF;--hd:rgba(255,255,255,.92);--on:#16293A;--onfg:#FAF8F3;--gold2:#C3A062;--btnbg:#1F6F80;--btnfg:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0A09;--card:#171412;--ink:#FAF8F5;--mute:#a8a29e;--line:#2b2622;--accent:#C5A880;--btnbg:#386D7E;--btnfg:#1C1917;--gold:#C5A880;--ok:#86CE96;--bad:#E27A6F;--warn:#F4A261;--chip:#201c19;--hd:rgba(12,10,9,.92);--on:#C5A880;--onfg:#1C1917;--gold2:#E5CE9F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C0A09;--card:#171412;--ink:#FAF8F5;--mute:#a8a29e;--line:#2b2622;--accent:#C5A880;--btnbg:#386D7E;--btnfg:#1C1917;--gold:#C5A880;--ok:#86CE96;--bad:#E27A6F;--warn:#F4A261;--chip:#201c19;--hd:rgba(12,10,9,.92);--on:#C5A880;--onfg:#1C1917;--gold2:#E5CE9F;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
@@ -28,30 +28,30 @@ select,input{width:100%;font:500 16px Inter,sans-serif;padding:11px 12px;border:
 .full{grid-column:1/-1}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
 .res{text-align:center;padding:22px 10px}
-.big{font:600 44px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--accent)}
+.big{font:600 40px/1.1 "Playfair Display",Georgia,"Songti SC","Noto Serif SC",serif;color:var(--accent)}
 .unit{font-size:16px;color:var(--mute)}
-.badge{display:inline-block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;background:var(--gold);color:#fff;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.badge{display:inline-block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;background:var(--gold);color:var(--btnfg);font-weight:600;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
 .note{color:var(--mute);font-size:13px;margin-top:6px}
 .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .row:last-child{border:0}
-.btn{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn.danger{background:#B3261E;border-color:#B3261E;color:#fff;font-weight:600}
+.btn{background:var(--btnbg);color:#fff;border-color:var(--btnbg)}
+.btn.danger{background:#7A1C2E;border-color:#7A1C2E;color:#fff;font-weight:600}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
 .rh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.rc{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.rc .note{margin:0}
-.btn.big{padding:10px 22px;font-size:14px;box-shadow:0 1px 4px rgba(179,38,30,.35)}
+.btn.big{font:600 14px/1.2 Inter,sans-serif;padding:10px 22px;box-shadow:0 1px 4px rgba(122,28,46,.35)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:12px}
 .chip.ok{color:var(--ok);font-weight:600}.chip.bad{color:var(--bad)}.chip.na{color:var(--mute)}
 .chip b{cursor:pointer;margin-left:4px}
 .pat{border-left:3px solid var(--line)}
 .pat.Full,.pat.Strong{border-left-color:var(--ok)}.pat.Partial{border-left-color:var(--warn)}
-.pat h3{margin:0;font:600 20px "Cormorant Garamond",Georgia,serif;display:flex;justify-content:space-between;gap:8px}
+.pat h3{margin:0;font:600 17px/1.3 "Playfair Display",Georgia,"Songti SC","Noto Serif SC",serif;display:flex;justify-content:space-between;gap:8px}
 .tag{font:600 11px Inter;letter-spacing:1px;text-transform:uppercase}
 .tag.Full,.tag.Strong{color:var(--ok)}.tag.Partial{color:var(--warn)}.tag.Weak,.tag.NoData{color:var(--mute)}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tbl th{font:600 11px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
 .scroll{overflow-x:auto}.st{font-weight:600}.st.LOW,.st.HIGH{color:var(--bad)}.st.EDGE{color:var(--warn)}.st.OK{color:var(--ok)}
-.xc h3{margin:0 0 6px;font:600 18px "Cormorant Garamond",Georgia,serif}.xc ul{margin:0;padding-left:18px;font-size:13px}
+.xc h3{margin:0 0 6px;font:600 17px/1.3 "Playfair Display",Georgia,"Songti SC","Noto Serif SC",serif}.xc ul{margin:0;padding-left:18px;font-size:13px}
 .subtabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 #p4 .card{margin-bottom:20px;padding:20px}
 #p4 .tbl th{padding:6px 12px 12px}
@@ -97,6 +97,10 @@ h1{font:600 19px/1.25 "Playfair Display",Georgia,"Songti SC","Noto Serif SC",ser
 .rw-cred{font-size:12.5px;font-weight:600;letter-spacing:.3px;color:var(--gold);margin-bottom:12px}
 .rw-bio{font-size:13.5px;line-height:1.7;margin:0 0 18px}
 .rw-cta{border:1px solid #B08B48;background:#B08B48;color:#fff;border-radius:10px;padding:11px 18px;font:600 11px Inter,"PingFang SC",sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+h1,h3,.big{font-variant-numeric:lining-nums}
+.pat h3 .tag{font-family:Inter,sans-serif;align-self:center}
+:root:not([data-theme="light"]) .rw-about-btn{}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rw-about-btn{background:#292524;border-color:rgba(176,139,72,.7);color:#F0DDB0}}
 </style>
 </head>
 <body>
@@ -275,7 +279,7 @@ function pats(){const sx=$("sx").value==="m"?0:1,only=$("so").value==="1";let h=
   h+=`<div class="card pat ${lab}"><h3><span>${L==="zh"?p[1]:p[0]}</span><span class="tag ${lab}">${t(lab)}${n?" · "+ok+"/"+n:""}</span></h3><div class="chips">${ch}</div></div>`});
  $("pats").innerHTML=h}
 function vchips(){const k=Object.keys(vals);$("vals").innerHTML=k.length?k.map(x=>`<span class="chip">${M[x][L==="zh"?2:1]}: ${fmt(vals[x])} ${M[x][3]}<b data-k="${x}">×</b></span>`).join(""):`<span class="note">${t("none")}</span>`}
-function show(n){tab=n;[1,2,3,4].forEach(i=>$("p"+i).classList.toggle("hide",i!==n));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",+b.dataset.t===n));const ab=document.querySelector(".tab.on"),tb=ab&&ab.parentNode;if(tb&&tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:ab.offsetLeft-(tb.clientWidth-ab.offsetWidth)/2,behavior:"smooth"})}
+function show(n){tab=n;window.scrollTo({top:0,behavior:"smooth"});[1,2,3,4].forEach(i=>$("p"+i).classList.toggle("hide",i!==n));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",+b.dataset.t===n));const ab=document.querySelector(".tab.on"),tb=ab&&ab.parentNode;if(tb&&tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:ab.offsetLeft-(tb.clientWidth-ab.offsetWidth)/2,behavior:"smooth"})}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(+b.dataset.t));
 $("bl").onclick=()=>{L="en";lang()};$("bz").onclick=()=>{L="zh";lang()};
 $("mk").onchange=()=>fillUnits(false);$("fu").onchange=calc;$("tu").onchange=calc;$("vl").oninput=calc;
